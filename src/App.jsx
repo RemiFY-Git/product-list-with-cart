@@ -3,7 +3,7 @@ import data from "./data.json";
 import ProductCard from "./components/ProductCard";
 import Cart from "./components/Cart";
 import Orders from "./components/Orders";
-import "./app.css";
+import "./App.css";
 
 function App() {
   const [cart, setCart] = useState([]);
@@ -87,7 +87,7 @@ function App() {
     <div className="container">
       <div className="products">
         <h1>Desserts</h1>
-        
+
         <div className="grid">
           {data.map((product) => (
             <ProductCard
