@@ -1,0 +1,298 @@
+:root {
+  --red: hsl(14, 86%, 42%);
+  --green: hsl(159, 69%, 38%);
+  --rose-50: hsl(20, 50%, 98%);
+  --rose-100: hsl(13, 31%, 94%);
+  --rose-300: hsl(14, 25%, 72%);
+  --rose-400: hsl(7, 20%, 60%);
+  --rose-500: hsl(12, 20%, 44%);
+  --rose-900: hsl(14, 65%, 9%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Red Hat Text", sans-serif;
+  background: var(--rose-50);
+  color: var(--rose-900);
+}
+
+/* Layout */
+.container {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  max-width: 1440px;
+  margin: auto;
+}
+
+.products {
+  flex: 3;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Product Card */
+.card {
+  position: relative;
+}
+
+.image-wrapper {
+  position: relative;
+  margin-bottom: 2.5rem;
+  border-radius: 12px;
+}
+
+.image-wrapper img {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+}
+
+/* .card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+} */
+
+.category {
+  font-size: 0.8rem;
+  color: var(--rose-500);
+  margin-bottom: 4px;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 4px 0;
+}
+
+.price {
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* Buttons */
+/* AddTocart */
+.add-btn {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -22px; /* -20 */
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  gap: 8px;
+  width: 75%;
+  background: white;
+  border: 1px solid var(--rose-300);
+  padding: /* 0.75rem 0; */ 0.8rem 3.4rem;
+  border-radius: 30px; /* 999px */
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease; /* all 0.25s ease; */
+}
+
+.add-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+
+/* quantity button */
+.quantity {
+  
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -19px; /* -18px */
+  background: var(--red);
+  color: white;
+  padding: 0.4rem 1rem; /* 0.65rem 1rem; */
+  border-radius: 30px; /* 25px  999 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100px; /* 80% */
+}
+
+.quantity button {
+  background: transparent;
+  border: none;
+  /* color: white;
+  font-size: 1rem; */
+  cursor: pointer;
+}
+
+.quantity img {
+  width: 14px;
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--rose-400);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  color: var(--red);
+}
+
+
+.carbon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.controls button {
+  margin-left: 5px;
+  background: none;
+  border: 1px solid var(--rose-300);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+}
+
+
+/* Cart */
+.cart {
+  flex: 1;
+  background: white;
+  padding: 1.5rem; /* 2rem */
+  border-radius: 12px; /* 16 */
+}
+
+.cart-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.cart h2 {
+  color: var(--red);
+  margin-bottom: 1.5rem;
+}
+
+/* .empty {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.empty img {
+  width: 120px;
+  margin-bottom: 1rem;
+} */
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.confirm,
+.start {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 1rem;
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 400px;
+}
+
+.order-thumbnail {
+  width: 50px;
+  height: 50px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.modal-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.modal-item div {
+  flex: 1;
+  margin-left: 1rem;
+}
+
+/* Responsive */
+/* @media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .cart {
+    width: 100%;
+  }
+}
+ */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .add-btn,
+  .quantity {
+    width: 70%;
+  }
+}
